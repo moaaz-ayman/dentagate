@@ -1,4 +1,4 @@
-# Dentagate
+﻿# Dentagate
 
 Dentagate is a **pre-diagnostic quality gate for intraoral photos**, with optional
 MGI (gingivitis) grading. It rejects photos that are too blurry, badly lit,
@@ -25,8 +25,8 @@ pip install "dentagate[grader] @ git+https://github.com/moaaz-ayman/dentagate.gi
 pip install "dentagate[grader] @ git+https://gitlab.com/dentagate/dentagate.git"
 ```
 
-Add `@v0.1.1` after `.git` to pin the release, e.g.
-`pip install "git+https://github.com/moaaz-ayman/dentagate.git@v0.1.1"`.
+Add `@v0.1.2` after `.git` to pin the release, e.g.
+`pip install "git+https://github.com/moaaz-ayman/dentagate.git@v0.1.2"`.
 `git` must be installed for `git+https` URLs.
 
 From a source checkout:
@@ -39,8 +39,8 @@ pip install ".[grader]"             # gate + MGI grading (installs torch)
 Or install the prebuilt wheel:
 
 ```bash
-pip install dist/dentagate-0.1.1-py3-none-any.whl
-pip install "dist/dentagate-0.1.1-py3-none-any.whl[grader]"
+pip install dist/dentagate-0.1.2-py3-none-any.whl
+pip install "dist/dentagate-0.1.2-py3-none-any.whl[grader]"
 ```
 
 Once published to PyPI the same commands are `pip install dentagate` and

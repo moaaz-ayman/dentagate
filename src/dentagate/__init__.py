@@ -16,7 +16,14 @@ Gate-only use (no torch needed)::
 """
 from __future__ import annotations
 
-__version__ = "0.1.1"
+import os as _os
+
+# OpenCV's DNN engine logs a harmless warning ("setPreferableTarget Targets are
+# not supported by the new graph engine") every time YuNet loads. Keep CLI
+# output clean; users can still opt in with OPENCV_LOG_LEVEL=WARNING.
+_os.environ.setdefault("OPENCV_LOG_LEVEL", "ERROR")
+
+__version__ = "0.1.2"
 
 from .advice import (  # noqa: E402
     ADVICE_NOTE,
