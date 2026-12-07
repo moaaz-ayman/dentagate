@@ -16,8 +16,8 @@ screenshots) before a grade is shown.
 From this folder (`packages/dentagate`):
 
 ```bash
-pip install .                       # gate only
-pip install ".[grader]"             # gate + MGI grading (installs torch)
+pip install "git+https://github.com/moaaz-ayman/dentagate.git"                       # gate only
+pip install "dentagate[grader] @ git+https://github.com/moaaz-ayman/dentagate.git"             # gate + MGI grading (installs torch)
 ```
 
 Or install the prebuilt wheel:
@@ -28,7 +28,7 @@ pip install "dist/dentagate-0.1.0-py3-none-any.whl[grader]"
 ```
 
 Once published to PyPI the same commands are `pip install dentagate` and
-`pip install "dentagate[grader]"`.
+`pip install "dentagate[grader] @ git+https://github.com/moaaz-ayman/dentagate.git""`.
 
 ## Python API
 
