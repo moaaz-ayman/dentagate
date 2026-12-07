@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dentagate"
-version = "0.1.1"
+version = "0.1.2"
 description = "Intraoral photo quality gate with optional MGI (gingivitis) grading"
 readme = "README.md"
 requires-python = ">=3.9"
