@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dentagate"
-version = "0.1.0"
+version = "0.1.1"
 description = "Intraoral photo quality gate with optional MGI (gingivitis) grading"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -43,8 +43,10 @@ dev = ["pytest>=7", "build>=1"]
 dentagate = "dentagate.cli:main"
 
 [project.urls]
-Homepage = "https://play.mazen89xd.qzz.io:7860"
-Documentation = "https://play.mazen89xd.qzz.io:7860"
+Homepage = "https://github.com/moaaz-ayman/dentagate"
+Repository = "https://github.com/moaaz-ayman/dentagate"
+Documentation = "https://github.com/moaaz-ayman/dentagate#readme"
+Live-Demo = "https://play.mazen89xd.qzz.io:7860"
 
 [tool.setuptools]
 package-dir = { "" = "src" }

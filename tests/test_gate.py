@@ -73,3 +73,31 @@ def test_center_square():
     img = np.zeros((100, 300, 3), dtype=np.uint8)
     out = dentagate.center_square(img, 64)
     assert out.shape == (64, 64, 3)
+
+
+def test_cli_gate_and_check(tmp_path, capsys):
+    """Regression: ``dentagate gate`` used to crash on missing args.thresholds."""
+    import cv2
+    from pathlib import Path
+
+    from dentagate.cli import main
+
+    img = np.full((512, 512, 3), 128, dtype=np.uint8)
+    ok, buf = cv2.imencode(".jpg", img)
+    assert ok
+    p = tmp_path / "grey.jpg"
+    p.write_bytes(buf.tobytes())
+
+    assert main(["gate", str(p)]) == 1
+    assert "REJECTED" in capsys.readouterr().out
+
+    assert main(["gate", str(p), "--json"]) == 1
+    assert '"accepted": false' in capsys.readouterr().out
+
+    thr_path = Path(dentagate.__file__).parent / "assets" / "thresholds.json"
+    assert main(["gate", str(p), "--thresholds", str(thr_path), "-v"]) == 1
+    out = capsys.readouterr().out
+    assert "features:" in out
+
+    assert main(["check", str(p), "--no-grade"]) == 1
+    assert main(["selftest"]) == 0
