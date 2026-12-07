@@ -16,7 +16,7 @@ Gate-only use (no torch needed)::
 """
 from __future__ import annotations
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from .advice import (  # noqa: E402
     ADVICE_NOTE,

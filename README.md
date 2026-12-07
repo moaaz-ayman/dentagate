@@ -13,22 +13,38 @@ screenshots) before a grade is shown.
 
 ## Install
 
-From this folder (`packages/dentagate`):
+Straight from GitHub or GitLab (same commit history, pick either host):
 
 ```bash
-pip install "git+https://github.com/moaaz-ayman/dentagate.git"                       # gate only
-pip install "dentagate[grader] @ git+https://github.com/moaaz-ayman/dentagate.git"             # gate + MGI grading (installs torch)
+# gate only
+pip install "git+https://github.com/moaaz-ayman/dentagate.git"
+pip install "git+https://gitlab.com/dentagate/dentagate.git"
+
+# gate + MGI grading (installs torch)
+pip install "dentagate[grader] @ git+https://github.com/moaaz-ayman/dentagate.git"
+pip install "dentagate[grader] @ git+https://gitlab.com/dentagate/dentagate.git"
+```
+
+Add `@v0.1.1` after `.git` to pin the release, e.g.
+`pip install "git+https://github.com/moaaz-ayman/dentagate.git@v0.1.1"`.
+`git` must be installed for `git+https` URLs.
+
+From a source checkout:
+
+```bash
+pip install .                       # gate only
+pip install ".[grader]"             # gate + MGI grading (installs torch)
 ```
 
 Or install the prebuilt wheel:
 
 ```bash
-pip install dist/dentagate-0.1.0-py3-none-any.whl
-pip install "dist/dentagate-0.1.0-py3-none-any.whl[grader]"
+pip install dist/dentagate-0.1.1-py3-none-any.whl
+pip install "dist/dentagate-0.1.1-py3-none-any.whl[grader]"
 ```
 
 Once published to PyPI the same commands are `pip install dentagate` and
-`pip install "dentagate[grader] @ git+https://github.com/moaaz-ayman/dentagate.git""`.
+`pip install "dentagate[grader]"`.
 
 ## Python API
 

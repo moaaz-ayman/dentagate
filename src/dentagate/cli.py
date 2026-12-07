@@ -45,6 +45,8 @@ def main(argv: list[str] | None = None) -> int:
     p_gate = sub.add_parser("gate", help="gate only, exit code 0 when accepted")
     p_gate.add_argument("images", nargs="+")
     p_gate.add_argument("--json", action="store_true")
+    p_gate.add_argument("--thresholds", type=Path, default=None, help="custom thresholds.json")
+    p_gate.add_argument("-v", "--verbose", action="store_true", help="show image features")
 
     sub.add_parser("advice", help="print the MGI advice table as JSON")
     sub.add_parser("selftest", help="verify the bundled face detector and grader")
@@ -83,7 +85,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd in ("check", "gate"):
-        thr = load_thresholds(args.thresholds) if args.thresholds else None
+        custom = getattr(args, "thresholds", None)
+        thr = load_thresholds(custom) if custom else None
         worst = 0
         for path in args.images:
             try:
