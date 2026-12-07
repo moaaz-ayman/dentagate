@@ -16,8 +16,8 @@ screenshots) before a grade is shown.
 From this folder (`packages/dentagate`):
 
 ```bash
-pip install .                       # gate only
-pip install ".[grader]"             # gate + MGI grading (installs torch)
+pip install "git+https://gitlab.com/dentagate/dentagate.git"    # gate only
+pip install "dentagate[grader] @ git+https://gitlab.com/dentagate/dentagate.git"   # gate + MGI grading (installs torch)
 ```
 
 Or install the prebuilt wheel:
