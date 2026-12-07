@@ -1,0 +1,17 @@
+{
+  "sharp_min": 40.0,
+  "dark_min": 60.0,
+  "clip_max": 0.08,
+  "offset_max": 0.12,
+  "tissue_min": 0.08,
+  "teeth_min": 0.002,
+  "feature_bounds": {
+    "sharp": [0.0, 3000.0],
+    "bright": [0.0, 255.0],
+    "clip": [0.0, 0.2],
+    "offset": [0.0, 0.75],
+    "tissue_ratio": [0.0, 1.0],
+    "gum_ratio": [0.0, 1.0],
+    "teeth_ratio": [0.0, 1.0]
+  }
+}
